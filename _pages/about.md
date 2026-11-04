@@ -23,6 +23,8 @@ My research integrates single-cell/spatial multi-omics with sequence-based deep 
 
 I serve as a reviewer for *Communication Biology*.
 
+I serve as a Youth Editorial Board Member of *AI Plus*.
+
 <!--  
  <a href='https://scholar.google.com/citations?user=CXUsnsAAAAAJ'><img src="https://img.shields.io/endpoint?url={{ url | url_encode }}&logo=Google%20Scholar&labelColor=f6f6f6&color=9cf&style=flat&label=引用"></a>。
  -->
