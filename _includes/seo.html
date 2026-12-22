@@ -34,23 +34,38 @@
 <meta property="og:site_name" content="{{ site.title }}">
 <meta property="og:title" content="{{ site.seo_title | default: site.title }}">
 <meta property="og:description" content="{{ site.seo_description | default: site.description | escape }}">
+<meta property="og:type" content="profile">
+<meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/{{ site.author.avatar }}">
+<meta name="twitter:card" content="summary">
+<meta name="author" content="Jie Yao">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Jie Yao",
-  "alternateName": "姚洁",
-  "jobTitle": "Postdoctoral Researcher",
-  "affiliation": { "@type": "Organization", "name": "University of Georgia" },
-  "alumniOf": { "@type": "Organization", "name": "Zhejiang University" },
-  "email": "mailto:{{ site.author.email }}",
+  "@type": "ProfilePage",
   "url": "{{ site.url }}{{ site.baseurl }}/",
-  "image": "{{ site.url }}{{ site.baseurl }}/{{ site.author.avatar }}",
-  "sameAs": [
-    "{{ site.author.googlescholar }}",
-    "{{ site.author.orcid }}",
-    "https://github.com/{{ site.author.github }}"
-  ]
+  "name": {{ site.seo_title | default: site.title | jsonify }},
+  "inLanguage": "en",
+  "dateModified": "{{ site.time | date_to_xmlschema }}",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Jie Yao",
+    "alternateName": "姚洁",
+    "description": {{ site.seo_description | default: site.description | jsonify }},
+    "jobTitle": "Postdoctoral Researcher",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Georgia", "url": "https://www.uga.edu/" },
+    "worksFor": { "@type": "CollegeOrUniversity", "name": "University of Georgia", "url": "https://www.uga.edu/" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Zhejiang University", "url": "https://www.zju.edu.cn/" },
+    {% if site.data.keywords %}"knowsAbout": {{ site.data.keywords | jsonify }},{% endif %}
+    "email": "mailto:{{ site.author.email }}",
+    "url": "{{ site.url }}{{ site.baseurl }}/",
+    "image": "{{ site.url }}{{ site.baseurl }}/{{ site.author.avatar }}",
+    "sameAs": [
+      "{{ site.author.googlescholar }}",
+      "{{ site.author.orcid }}",
+      "https://github.com/{{ site.author.github }}",
+      "https://genetics.uga.edu/directory/people/jie-yao"
+    ]
+  }
 }
 </script>
 
