@@ -249,6 +249,7 @@ I serve as a Youth Editorial Board Member of *AI Plus*.
 <span class='anchor' id='honors'></span>
 
 # 🏅 Honors and Awards
+- *2026* Travel Award, 12th International Conference on Legume Genetics and Genomics (ICLGG 2026)
 - *2025* Outstanding Doctoral Graduate, Zhejiang University
 - *2024* National Scholarship (top 1%)
 - *2024* Outstanding Interdisciplinary Academic Achievement Award, Zhejiang University (Limited to 5 Recipients) 
@@ -258,7 +259,12 @@ I serve as a Youth Editorial Board Member of *AI Plus*.
 - *2018* National Scholarship (top 1%)
 <span class='anchor' id='reports'></span>
 
-# 🏛️ Acedemic Reports
+# 🏛️ Academic Reports
+- *2026.12.13-17*, Selected Oral Talk (12.17) & Poster Presentation (12.15), 12th International Conference on Legume Genetics and Genomics (ICLGG 2026), Orlando, USA. Travel Award recipient.  
+  <em>Sequence-based modeling of plant epigenomes reveals cell-type-resolved <span style="font-style: normal;">cis</span>-regulatory grammar</em>
+
+- *2026.12.08-09*, Poster Presentation, Plant Center Retreat, Atlanta, USA.
+
 - *2026.09.21*, Oral Talk, Epigenetics, Chromatin, and Chromosomes Club (EpiCC), University of Georgia (UGA), Athens, USA.
 
 - *2026.09.11*, Poster Presentation, Genetics Retreat, University of Georgia (UGA), Athens, USA.
