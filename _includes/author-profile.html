@@ -16,7 +16,9 @@
   <div class="author__urls-wrapper">
     <!-- <button class="btn btn--inverse">More Info & Contact</button> -->
     <ul class="author__urls social-icons">
-      {% if site.description %}
+      {% if site.data.keywords %}
+        <li class="author__keywords">{% for k in site.data.keywords %}<span class="kw{% if forloop.first %} kw--primary{% endif %}">{{ k }}</span>{% endfor %}</li>
+      {% elsif site.description %}
         <li><div style="white-space: normal; margin-bottom: 1em;">{{ site.description }}</div></li>
       {% endif %}
       {% if author.location %}

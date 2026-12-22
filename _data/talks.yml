@@ -1,0 +1,63 @@
+# Academic reports, newest first. Rendered by _includes/talks.html.
+#
+#   year   : groups entries under a year heading
+#   when   : the highlighted date, e.g. "Dec 13–17", "Sep 21", "Jun"
+#   labels : badges. Anything containing "Poster" is drawn as a poster badge,
+#            everything else as an oral-talk badge.
+#   event  : conference / seminar name
+#   place  : host and location (optional)
+#   award  : shown as a gold badge (optional)
+
+- year: 2026
+  when: "Dec 13–17"
+  labels: ["Selected Oral Talk", "Poster"]
+  event: "12th International Conference on Legume Genetics and Genomics (ICLGG 2026)"
+  place: "Orlando, USA"
+  award: "Travel Award"
+
+- year: 2026
+  when: "Dec 8–9"
+  labels: ["Poster"]
+  event: "Plant Center Retreat"
+  place: "Atlanta, USA"
+
+- year: 2026
+  when: "Sep 21"
+  labels: ["Oral Talk"]
+  event: "Epigenetics, Chromatin, and Chromosomes Club (EpiCC)"
+  place: "University of Georgia, Athens, USA"
+
+- year: 2026
+  when: "Sep 11"
+  labels: ["Poster"]
+  event: "Genetics Retreat"
+  place: "University of Georgia, Athens, USA"
+
+- year: 2026
+  when: "Mar 25"
+  labels: ["Oral Talk"]
+  event: "Plant Functional Genomics"
+  place: "University of Georgia, Athens, USA"
+
+- year: 2025
+  when: "Dec"
+  labels: ["Poster"]
+  event: "Plant Center Retreat"
+  place: "Atlanta, USA"
+
+- year: 2024
+  when: "Jun"
+  labels: ["Poster"]
+  event: "International Conference on Plant Spatial Omics"
+  place: "Shenzhen, China"
+
+- year: 2024
+  when: "Apr"
+  labels: ["Oral Talk"]
+  event: "Crop Design Editorial Board Meeting"
+
+- year: 2023
+  when: "Jun"
+  labels: ["Oral Talk"]
+  event: "1st Yangtze River Delta Bioinformatics Conference"
+  place: "Zhejiang, China"

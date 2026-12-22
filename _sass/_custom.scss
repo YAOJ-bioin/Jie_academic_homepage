@@ -1,0 +1,517 @@
+/* ==========================================================================
+   Additions on top of the theme: accent colour, keyword tags, dated lists,
+   reports timeline, publication tags. Fonts and sizes follow the theme.
+   Keep this file ASCII-only.
+   ========================================================================== */
+
+:root {
+  --ink: #17212b;
+  --muted: #6c7884;
+  --line: #e3e8ec;
+  --soft: #f4f8f6;
+  --accent: #0e6b57;
+  --accent-ink: #0a4f40;
+  --accent-soft: #e2f1ec;
+  --gold: #8f6410;
+  --gold-soft: #fbf0d6;
+}
+
+/* section headings: same type as the theme, with an icon tile */
+.page__content h1 {
+  display: flex;
+  align-items: center;
+  margin-top: 2em;
+
+  &:before {
+    display: none;
+  }
+
+  > i {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2em;
+    height: 2em;
+    margin-right: 0.7em;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.62em;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Top menu: mark the section being read
+   -------------------------------------------------------------------------- */
+
+.greedy-nav {
+  a.is-active {
+    color: var(--ink);
+  }
+
+  .visible-links {
+    a:before {
+      height: 2px;
+      background: var(--accent);
+    }
+
+    a.is-active:before {
+      -webkit-transform: scaleX(1);
+      transform: scaleX(1);
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar keywords (_data/keywords.yml)
+   -------------------------------------------------------------------------- */
+
+.author__keywords {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 1.2em -3px;
+  white-space: normal;
+}
+
+.kw {
+  margin: 3px;
+  padding: 0.2em 0.75em;
+  border-radius: 999px;
+  font-size: 0.88em;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: var(--kw, var(--ink));
+  background: var(--kw-soft, var(--soft));
+
+  &:before {
+    content: "";
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin-right: 0.45em;
+    border-radius: 50%;
+    background: currentColor;
+    vertical-align: 0.08em;
+  }
+
+  &:nth-child(2) { --kw: #245a96; --kw-soft: #e6eff9; }
+  &:nth-child(3) { --kw: #0a4f40; --kw-soft: #e2f1ec; }
+  &:nth-child(4) { --kw: #8f6410; --kw-soft: #fbf0d6; }
+  &:nth-child(5) { --kw: #a23a52; --kw-soft: #fbe9ed; }
+}
+
+.kw--primary {
+  color: #fff;
+  background: var(--accent);
+
+  &:before {
+    content: "\2726";
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: none;
+    vertical-align: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   About: highlights and research interests
+   -------------------------------------------------------------------------- */
+
+.page__content .highlights {
+  margin: 1.2em 0 1.6em;
+  padding: 0.3em 1.2em;
+  list-style: none;
+  border-radius: 12px;
+  background: var(--soft);
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    margin: 0;
+    padding: 0.7em 0;
+    border-top: 1px solid rgba(23, 33, 43, 0.07);
+
+    &:first-child {
+      border-top: 0;
+    }
+  }
+}
+
+/* label on the left, several lines on the right */
+.highlights__split {
+  display: flex;
+
+  > span:first-child {
+    flex: none;
+  }
+}
+
+.highlights__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2em;
+  height: 2em;
+  margin: 0 0.9em 0 0;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--accent);
+  box-shadow: 0 1px 2px rgba(23, 33, 43, 0.08);
+}
+
+.page__content .subhead {
+  margin: 0 0 0.8em;
+  font-weight: bold;
+}
+
+.interests {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-gap: 12px;
+
+  @include breakpoint($medium) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.interest {
+  --tone: #0e6b57;
+  padding: 1em 1.2em 1.1em;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--tone);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.interest--omics { --tone: #2f6fb7; }
+.interest--epi { --tone: #c98a1b; }
+
+.interest__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2em;
+  height: 2.2em;
+  margin-bottom: 0.6em;
+  border-radius: 10px;
+  color: var(--tone);
+  background: var(--soft);
+}
+
+.interests .interest__title {
+  font-weight: bold;
+}
+
+.interests .interest__text {
+  margin-top: 0.25em;
+}
+
+/* --------------------------------------------------------------------------
+   Dated lists: education, honors, work
+   Markdown:  - *date* **title** details      followed by   {: .cv-list}
+   -------------------------------------------------------------------------- */
+
+.page__content .cv-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    margin: 0;
+    padding: 0.55em 0;
+    border-top: 1px solid var(--line);
+
+    &:first-child {
+      border-top: 0;
+    }
+
+    @include breakpoint($small) {
+      padding-left: 10em;
+    }
+  }
+
+  li > em:first-child {
+    display: inline-block;
+    margin: 0 0.6em 0.3em 0;
+    padding: 0.1em 0.8em;
+    border-radius: 999px;
+    font-size: 0.9em;
+    font-style: normal;
+    font-weight: bold;
+    white-space: nowrap;
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+
+    @include breakpoint($small) {
+      position: absolute;
+      top: 0.6em;
+      left: 0;
+      margin: 0;
+    }
+  }
+
+  li > strong {
+    display: block;
+  }
+}
+
+.page__content .cv-list--awards {
+  li {
+    @include breakpoint($small) {
+      padding-left: 8.4em;
+    }
+  }
+
+  li > em:first-child {
+    color: var(--gold);
+    background: var(--gold-soft);
+  }
+}
+
+.page__content .cv-list--wide li {
+  @include breakpoint($small) {
+    padding-left: 13em;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Academic reports (_includes/talks.html): two lines per entry
+   -------------------------------------------------------------------------- */
+
+.talks__year {
+  margin-bottom: 0.5em;
+
+  @include breakpoint($small) {
+    display: grid;
+    grid-template-columns: 4.2em minmax(0, 1fr);
+  }
+}
+
+.talks__year-label {
+  margin: 0.3em 0 0.2em;
+  font-size: 1.3em;
+  font-weight: bold;
+  line-height: 1;
+  color: var(--ink);
+
+  @include breakpoint($small) {
+    align-self: start;
+    margin: 0;
+    padding-top: 0.42em;
+  }
+}
+
+.page__content .talks__list {
+  margin: 0;
+  padding: 0 0 0 1.4em;
+  list-style: none;
+  border-left: 2px solid var(--line);
+}
+
+.page__content .talk {
+  position: relative;
+  margin: 0;
+  padding: 0.32em 0;
+
+  @include breakpoint($small) {
+    display: grid;
+    grid-template-columns: 7em minmax(0, 1fr);
+  }
+
+  &:before {
+    content: "";
+    position: absolute;
+    top: 0.82em;
+    left: calc(-1.4em - 6px);
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: #fff;
+    box-sizing: border-box;
+  }
+}
+
+.talk__date {
+  justify-self: start;
+  align-self: start;
+  display: inline-block;
+  margin-top: 0.1em;
+  padding: 0.1em 0.8em;
+  border-radius: 999px;
+  font-size: 0.9em;
+  font-weight: bold;
+  white-space: nowrap;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+
+.talk__event {
+  font-weight: bold;
+}
+
+.talk__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-left: -3px;
+}
+
+.talk__place {
+  margin-left: 0.5em;
+  color: var(--muted);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  margin: 2px 3px;
+  padding: 0.08em 0.8em;
+  border-radius: 999px;
+  font-size: 0.82em;
+  font-weight: bold;
+  white-space: nowrap;
+
+  i {
+    margin-right: 0.5em;
+    font-size: 0.92em;
+  }
+}
+
+.tag--talk {
+  color: #fff;
+  background: var(--accent);
+}
+
+.tag--poster {
+  color: #245a96;
+  background: #e6eff9;
+}
+
+.tag--award {
+  color: var(--gold);
+  background: var(--gold-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Publications: additions to the theme's .paper-box (layout, figures and the
+   journal label are defined in assets/css/main.scss)
+   -------------------------------------------------------------------------- */
+
+.pub-filter {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 0 -4px;
+
+  button {
+    margin: 0 4px 6px;
+    padding: 0.3em 1em;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    color: inherit;
+    font-size: 0.9em;
+    font-weight: bold;
+    cursor: pointer;
+
+    span {
+      margin-left: 0.45em;
+      font-weight: normal;
+      opacity: 0.6;
+    }
+
+    &:hover {
+      border-color: var(--accent);
+    }
+
+    &.is-active {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #fff;
+    }
+  }
+}
+
+.paper-box {
+  &.is-hidden {
+    display: none;
+  }
+
+  /* figure opens full size on click */
+  .paper-box-image a {
+    display: block;
+    cursor: zoom-in;
+  }
+
+  /* the theme puts a filter on linked images on hover, which would paint the
+     figure over the journal label; keep the label on top */
+  .paper-box-image .badge {
+    z-index: 1;
+  }
+
+  /* paper title */
+  .paper-box-text > p > code {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 1.05em;
+    font-weight: bold;
+    color: var(--ink);
+
+    &:before,
+    &:after {
+      content: none;
+    }
+  }
+
+  /* my name in the author list */
+  .me {
+    font-weight: bold;
+    color: var(--ink);
+    box-shadow: inset 0 -0.42em 0 var(--accent-soft);
+  }
+
+  &.paper-first .paper-box-text h3:after,
+  &.paper-cofirst .paper-box-text h3:after {
+    content: "First author";
+    display: inline-block;
+    margin-left: 0.8em;
+    padding: 0.08em 0.8em;
+    border-radius: 999px;
+    font-size: 0.82em;
+    font-weight: bold;
+    vertical-align: 0.08em;
+    color: #fff;
+    background: var(--accent);
+  }
+
+  &.paper-cofirst .paper-box-text h3:after {
+    content: "Co-first author";
+  }
+}
+
+.authors-toggle {
+  margin: 0 0 0 0.4em;
+  padding: 0 0.7em;
+  border: 0;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--accent-ink);
+  font-size: 0.9em;
+  font-weight: bold;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--accent-soft);
+  }
+}

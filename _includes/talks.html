@@ -1,0 +1,22 @@
+{% comment %} Timeline of academic reports, two lines per entry. Data: _data/talks.yml {% endcomment %}
+{% assign talk_years = site.data.talks | group_by: "year" %}
+<div class="talks">
+  {% for y in talk_years %}
+  <div class="talks__year">
+    <div class="talks__year-label">{{ y.name }}</div>
+    <ol class="talks__list">
+      {% for t in y.items %}
+      <li class="talk">
+        <span class="talk__date">{{ t.when }}</span>
+        <div class="talk__body">
+          <div class="talk__event">{{ t.event }}</div>
+          <div class="talk__meta">
+            {% for l in t.labels %}{% if l contains "Poster" %}<span class="tag tag--poster"><i class="fas fa-chalkboard" aria-hidden="true"></i> {{ l }}</span>{% else %}<span class="tag tag--talk"><i class="fas fa-microphone-alt" aria-hidden="true"></i> {{ l }}</span>{% endif %}{% endfor %}{% if t.award %}<span class="tag tag--award"><i class="fas fa-award" aria-hidden="true"></i> {{ t.award }}</span>{% endif %}{% if t.place %}<span class="talk__place">{{ t.place }}</span>{% endif %}
+          </div>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+  {% endfor %}
+</div>
